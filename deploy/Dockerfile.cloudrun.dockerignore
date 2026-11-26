@@ -1,0 +1,7 @@
+# Build context for deploy/Dockerfile.cloudrun: only what the image copies.
+*
+!deploy/requirements.cloudrun.txt
+!src/
+!app/
+!data/disclosures.db
+**/__pycache__

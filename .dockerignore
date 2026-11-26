@@ -1,0 +1,7 @@
+# The local image only needs requirements.txt; the code and data are mounted at run time.
+data/
+.git/
+.venv/
+venv/
+__pycache__/
+*.pyc

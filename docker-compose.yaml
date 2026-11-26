@@ -1,0 +1,20 @@
+# Local Docker setup.
+#
+#   docker compose up -d                                        -> the explorer app on localhost:8502
+#   docker compose run --rm app python -m govt_stock_trades run -> index + download + parse
+#
+# Everything the pipeline downloads lands in ./data on your computer (PDFs in data/raw/,
+# the database in data/disclosures.db), because the project folder is mounted into the container.
+name: govt-stock-trades
+
+services:
+  app:
+    build: .
+    ports:
+      # 8502 so it can run alongside fair-lending (8501). Change with APP_PORT=8510 docker compose up -d
+      - "127.0.0.1:${APP_PORT:-8502}:8501"
+    volumes:
+      - .:/workspace
+    environment:
+      # Bind mounts from the Windows drive don't deliver file-change events, so poll for edits.
+      STREAMLIT_SERVER_FILE_WATCHER_TYPE: poll

@@ -1,0 +1,3 @@
+# The hosted app only reads the database; it doesn't scrape or parse.
+pandas>=2.1
+streamlit>=1.36

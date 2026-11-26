@@ -1,0 +1,27 @@
+# Tickers for asset names the automatic matching gets wrong or misses (see src/govt_stock_trades/tickers.py).
+# Key: the asset name as `python -m govt_stock_trades tickers --unmatched` (or --matched) prints it.
+# Value: the ticker, or null to leave that name without one. Then run `tickers` and `prices` again.
+#
+# Example:
+#   "Charles Schwab US Reit ETF": SCHH
+#   "Some Private Fund": null
+
+"iShares MSCI Japan ETF": EWJ
+"BTC ETF": null          # which bitcoin ETF isn't stated
+"EXXON MOBIL CORP": XOM          # listed as "ExxonMobil Holdings Corporation"
+"MARSH & MCLENNAN COS INC": MRSH # renamed "Marsh"
+"WABTEC INC": WAB                # Westinghouse Air Brake Technologies
+"ZSCALERINC": ZS
+"GE Verona": GEV                 # GE Vernova, misspelled in the filing
+"Schwab US Small Cap ETF": SCHA
+"Schwab Fund US Small Cap ETF": SCHA
+"Schwab US Large Cap ETF": SCHX
+"Schwab Fund US Large Cap ETF": SCHX
+"Charles Schwab US Reit ETF": SCHH
+"Schwab Value Advantage Money Fund": SWVXX
+"Blue Owl Capital Corporation": OBDC   # not Blue Owl Capital Inc. (OWL)
+"Rumble Inc": RUM                       # now RUM Group Inc.
+"HEICO CORP NEW CL A": HEI.A
+"IAC INC": IAC
+"MPLX LP": MPLX
+"Alliancebernstein Holding LP": AB

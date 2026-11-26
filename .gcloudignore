@@ -1,0 +1,13 @@
+# What deploy/cloudrun.sh uploads to Cloud Build: the code plus data/disclosures.db.
+# The downloaded PDFs in data/raw/ stay on your computer.
+.git/
+.gitignore
+.gcloudignore
+.vscode/
+.venv/
+venv/
+data/raw/
+data/*.db-*
+tests/
+**/__pycache__/
+*.pyc

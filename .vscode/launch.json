@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Pipeline: run (index + download + parse)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "govt_stock_trades",
+      "args": ["run"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "Pipeline: index only",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "govt_stock_trades",
+      "args": ["index"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "Pipeline: stats",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "govt_stock_trades",
+      "args": ["stats"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "App: Streamlit explorer",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "app/explorer.py"],
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

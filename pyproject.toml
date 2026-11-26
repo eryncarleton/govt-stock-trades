@@ -1,0 +1,12 @@
+[project]
+name = "govt-stock-trades"
+version = "0.1.0"
+description = "Scrape, parse and explore OGE 278e / 278-T financial disclosures of senior U.S. officials"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

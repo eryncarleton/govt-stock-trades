@@ -1,0 +1,73 @@
+# Which filers count as "subjects". Each group has a list of `match` rules.
+# Within one rule, every field must match (AND). A group matches if ANY rule matches (OR).
+# Fields: position, agency, level, filer_name — case-insensitive regexes.
+# A filing gets the FIRST group that matches. Non-matching filings are still stored
+# (role_group = NULL) so you can widen the net later without re-scraping.
+#
+# After `python -m govt_stock_trades index`, run
+#   python -m govt_stock_trades roles --unmatched
+# to see positions you might want to add here, then `python -m govt_stock_trades roles --apply`.
+
+since: "2025-01-20"   # ignore filings dated before this (prior administration)
+
+# Officials of the prior (Biden) administration are not subjects, unless reappointed by this one.
+# A filer counts as prior administration when all three hold:
+#   - they filed a termination report (left office),
+#   - they have no nominee or new-entrant report (what a Trump appointment would produce),
+#   - they were already filing before `since` (a trade or report dated before it).
+# Their filings stay in the database (role_group = NULL, prior_admin = 1) but drop out of every view.
+# `python -m govt_stock_trades roles --prior` lists who the rule excluded; then edit the lists below
+# and run `python -m govt_stock_trades roles --apply`.
+prior_administration:
+  reappointed: []      # names (as in the filings, "Last, First") to keep even though the rule excludes them
+  also_exclude: []     # names to exclude that the rule misses
+
+exclude_position:
+  - '^ambassador'
+  - '^u\.s\. attorney'
+  - '^u\.s\. marshal'
+  - '^member'
+  - '^daeo$'
+  - '^certificate of divestiture$'
+  - '^conflict of interest waiver$'
+
+groups:
+  - name: President & VP
+    match:
+      - {filer_name: '^trump, donald'}
+      - {filer_name: '^vance, j'}
+      - {position: '^(president|vice president)$'}
+
+  - name: Cabinet
+    match:
+      - {level: '^level i$'}
+      - {position: '^secretary$', agency: '^department of (?!the (navy|army|air force))'}
+      - {position: '^attorney general$'}
+      - {position: '^administrator$', agency: 'environmental protection|small business'}
+      - {position: '^director$', agency: 'management and budget|national intelligence|central intelligence'}
+      - {position: 'trade representative'}
+      - {position: 'representative .*united nations'}
+      - {position: '^chief of staff', agency: 'white house'}
+
+  - name: Deputy Secretaries
+    match:
+      - {position: '^deputy secretary'}
+      - {position: '^deputy attorney general'}
+      - {position: '^deputy administrator$', agency: 'environmental protection|small business'}
+      - {position: '^deputy director$', agency: 'management and budget'}
+
+  - name: Agency Heads
+    match:
+      - {level: '^level ii$'}
+      - {position: '^administrator$'}
+      - {position: '^director$'}
+      - {position: '^chair(man|woman|person)?( of the board)?$'}
+      - {position: '^commissioner$', agency: 'social security|food and drug|internal revenue|customs|patent'}
+      - {position: '^secretary$'}          # service secretaries (Navy, Army, Air Force)
+      - {position: '^president', agency: 'export-import|development finance'}
+
+  - name: White House Staff
+    match:
+      - {agency: '^white house office'}
+      - {agency: '^executive office of the president'}
+      - {agency: '^office of the vice president'}
